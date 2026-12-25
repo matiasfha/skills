@@ -7,7 +7,7 @@ They follow the open [Agent Skills](https://agentskills.io) format. You bring th
 ## Why
 
 - **Your style, not mine.** Brand, writing rules, language and providers live in a `content-kit/` folder you own. The skills contain no personal settings.
-- **You approve.** Skills stop for your OK at the decisions that matter, and never publish or send anything.
+- **You approve.** Skills stop for your OK at the decisions that matter. Only `publish` sends anything, and only the posts you approve.
 - **Local by default.** The default providers are free and run on your machine. Cloud services are opt-in.
 
 ## 30-second setup
@@ -32,7 +32,7 @@ They follow the open [Agent Skills](https://agentskills.io) format. You bring th
 
 ### Content machine
 
-Research, write, repurpose.
+Research, write, repurpose, publish, measure.
 
 | Skill | What it does |
 | --- | --- |
@@ -41,8 +41,8 @@ Research, write, repurpose.
 | [article](skills/content/article/README.md) | Turns an idea or notes into a reviewed blog post, with an optional thread |
 | [carousel](skills/content/carousel/README.md) | Turns a piece into branded slides and a caption |
 | [short-video](skills/content/short-video/README.md) | Turns an idea, post or note into a vertical short: script, your approval, voice, animated scenes, captions |
-
-Publishing and results skills are planned.
+| [publish](skills/content/publish/README.md) | Checks finished posts and, after your yes, schedules them (Buffer, Postiz) or exports them |
+| [results](skills/content/results/README.md) | Compares what you published and says what to repeat, stop and test |
 
 ## Requirements
 

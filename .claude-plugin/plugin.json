@@ -1,6 +1,6 @@
 {
   "name": "content-machine",
-  "description": "A content machine by Matías Hernández: research, articles, shorts and carousels with your own brand and voice.",
+  "description": "A content machine by Matías Hernández: research, articles, shorts, carousels, publishing and results with your own brand and voice.",
   "author": {
     "name": "Matías Hernández",
     "url": "https://matiashernandez.dev"
@@ -12,6 +12,8 @@
     "./skills/content/short-video",
     "./skills/content/article",
     "./skills/content/research",
-    "./skills/content/carousel"
+    "./skills/content/carousel",
+    "./skills/content/results",
+    "./skills/content/publish"
   ]
 }

@@ -44,5 +44,11 @@
     "audience": "",
     "watch": [],
     "count": 5
+  },
+  "results": {
+    "source": "csv"
+  },
+  "publish": {
+    "provider": "manual"
   }
 }

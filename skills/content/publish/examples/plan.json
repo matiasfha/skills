@@ -1,0 +1,6 @@
+{
+  "posts": [
+    { "platform": "linkedin", "at": "2099-01-05T13:00:00-03:00", "text": "A model predicts the next token. That changes how you ask." },
+    { "platform": "x", "at": "2099-01-05T13:30:00-03:00", "text": "Vague prompt in, guess out. Give the model the failing input and what you expected." }
+  ]
+}
