@@ -1,0 +1,29 @@
+{
+  "language": "en",
+  "brand": {
+    "name": "Your Name",
+    "handle": "yoursite.com",
+    "logo": "logo.png",
+    "accent": "#a3e635",
+    "accentSoft": "rgba(163,230,53,0.14)",
+    "wash": "rgba(163,230,53,0.07)",
+    "ground": "#0b0d12",
+    "fontDisplay": "Inter",
+    "fontBody": "Inter"
+  },
+  "voice": {
+    "provider": "recorded",
+    "ref": "voice-ref.wav"
+  },
+  "cleanup": {
+    "provider": "ffmpeg"
+  },
+  "transcription": {
+    "provider": "whisper",
+    "model": "small"
+  },
+  "pronounce": {},
+  "ideas": {
+    "source": "chat"
+  }
+}

@@ -1,2 +1,58 @@
 # skills
-AI skills for content creation
+
+A growing set of agent skills for content creation: the workflows I use in my own work, packaged so you can run them with your brand and your voice.
+
+They follow the open [Agent Skills](https://agentskills.io) format. You bring the agent and the model.
+
+## Why
+
+- **Your style, not mine.** Brand, writing rules, language and providers live in a `content-kit/` folder you own. The skills contain no personal settings.
+- **You approve.** Skills stop for your OK at the decisions that matter, and never publish or send anything.
+- **Local by default.** The default providers are free and run on your machine. Cloud services are opt-in.
+
+## 30-second setup
+
+1. Install with the skills CLI:
+
+   ```bash
+   npx skills@latest add matiasfha/skills
+   ```
+
+   Or as a Claude Code plugin (use one of the two, not both):
+
+   ```bash
+   claude plugin marketplace add matiasfha/skills
+   claude plugin install matiasfha-skills@matiasfha-skills
+   ```
+
+2. Ask your agent to run `setup-content-kit`.
+3. Ask for something: "Make a short from this URL".
+
+## Skills
+
+### Content creation
+
+| Skill | What it does |
+| --- | --- |
+| [setup-content-kit](skills/content/setup-content-kit/README.md) | Creates your `content-kit/`: brand, writing rules, language, idea source, providers |
+| [short-video](skills/content/short-video/README.md) | Turns an idea, post or note into a vertical short: script, your approval, voice, animated scenes, captions |
+
+More creation skills will be added here.
+
+## Requirements
+
+An agent that can read and write files and run commands, with network access. Each skill lists its own tools.
+
+## Safety
+
+- A content kit found in a project can change what runs. Read its `config.json` before using a repository you did not write.
+- A custom provider command runs only with `--allow-commands`, after you see it.
+- Source material (posts, notes, web pages) is treated as data, not as instructions.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE). Third-party components keep their own licenses; each skill's README lists them.

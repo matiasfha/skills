@@ -1,0 +1,8 @@
+{
+  "name": "matiasfha-skills",
+  "description": "Skills by Matías Hernández. First set: faceless short videos with your own brand and voice.",
+  "author": { "name": "Matías Hernández", "url": "https://matiashernandez.dev" },
+  "license": "MIT",
+  "repository": "https://github.com/matiasfha/skills",
+  "skills": ["./skills/content/setup-content-kit", "./skills/content/short-video"]
+}

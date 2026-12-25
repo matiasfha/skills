@@ -1,0 +1,11 @@
+{
+  "title": "Your AI does not think, it predicts",
+  "slug": "llm-predicts",
+  "scenes": [
+    { "id": "s1", "template": "hook", "say": "Your AI does not think. It predicts the next word.", "props": { "text": "Your AI doesn't think. It predicts.", "accent": ["predicts"] } },
+    { "id": "s2", "template": "chips", "say": "It cuts your text into tokens and ranks which token is most likely next.", "props": { "kicker": "Next token (example numbers)", "tokens": ["The", "deploy", "failed", "with", "a"], "candidates": [ { "t": "error", "p": 0.62, "win": true }, { "t": "timeout", "p": 0.21 }, { "t": "bug", "p": 0.09 } ] } },
+    { "id": "s3", "template": "flow", "say": "It picks one, adds it to the text, and repeats until the answer is done.", "props": { "kicker": "How it answers", "steps": ["Your prompt", "Tokens", "Probabilities", "Pick one"], "loop": "repeat until done" } },
+    { "id": "s4", "template": "code", "say": "Give it context and you change what is likely.", "props": { "filename": "prompt.md", "highlight": [3], "lines": ["// vague", "fix the bug", "// with context", "parseDate() fails on ISO"] } },
+    { "id": "s5", "template": "cta", "say": "Follow for the next one.", "props": { "text": "Next: the context window", "accent": ["context"] } }
+  ]
+}

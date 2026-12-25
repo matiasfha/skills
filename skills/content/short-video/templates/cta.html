@@ -1,0 +1,31 @@
+<template>
+  <style>
+    {{BASE_CSS}}
+    #root .series { font-weight: 500; font-size: 32px; color: var(--ink-dim); }
+    #root .big { font-family: var(--font-display); font-weight: 900; font-size: {{SIZE}}px; line-height: 1.05; letter-spacing: -0.025em; margin: 26px 0 50px; }
+    #root .big .w { display: inline-block; margin-right: 0.22em; }
+    #root .handle { display: inline-flex; align-self: center; align-items: center; gap: 18px; font-size: 42px; font-weight: 700; padding: 22px 36px; border-radius: 12px; background: var(--accent); color: var(--ground); box-shadow: 0 10px 15px -3px rgba(6, 182, 212, 0.25); }
+  </style>
+  <div id="root" data-composition-id="{{ID}}" data-width="1080" data-height="1920">
+    <div class="bg" id="{{ID}}-bg" data-layout-allow-overflow></div>
+    <div class="glow" id="{{ID}}-glow" data-layout-allow-overflow></div>
+    <div class="safe" id="{{ID}}-safe">
+      <div class="series" id="{{ID}}-series">{{SERIES}}</div>
+      <div class="big" id="{{ID}}-big">{{WORDS}}</div>
+      <div class="handle" id="{{ID}}-handle">{{HANDLE}} →</div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const D = {{DUR}};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#{{ID}}-series", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      tl.fromTo("#{{ID}}-big .w", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out", stagger: 0.08 }, 0.15);
+      tl.fromTo("#{{ID}}-handle", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 0.8);
+      for (let t = 1.6; t < D - 0.7; t += 1.2) tl.to("#{{ID}}-handle", { scale: 1.06, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, t);
+      tl.fromTo("#{{ID}}-bg", { x: 0 }, { x: -72, duration: D, ease: "none" }, 0);
+      tl.fromTo("#{{ID}}-glow", { scale: 0.8 }, { scale: 1.15, duration: D, ease: "sine.inOut" }, 0);
+      window.__timelines["{{ID}}"] = tl;
+    })();
+  </script>
+</template>

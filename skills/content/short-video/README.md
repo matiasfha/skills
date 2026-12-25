@@ -1,0 +1,61 @@
+# short-video
+
+Vertical shorts (TikTok, YouTube Shorts, Reels) from an idea, a post or your notes. 1080×1920, 40–58 s, animated scenes, word-by-word captions, no camera needed.
+
+## How it works
+
+1. Reads the source and summarizes it.
+2. Writes the script and storyboard in your style. **You approve.**
+3. Voice: you record the narration (default), or it uses local TTS or your cloned voice.
+4. Cleans the audio, times the captions and builds the scenes.
+5. Shows a preview. **You approve.**
+6. Renders the MP4, checks it and writes the text for each platform. It does not publish.
+
+## Use it
+
+Run `setup-content-kit` once, then ask:
+
+- "Make a short from https://example.com/post"
+- "Make a short from my Obsidian note on caching"
+- "Take the next idea from Notion"
+- "Here is my script, keep the wording"
+
+## Requirements
+
+| Needed | For |
+| --- | --- |
+| Node 22+, FFmpeg | Scripts and rendering |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) skill: `npx hyperframes skills update` | HTML to MP4, TTS, transcription |
+| Python 3 with `numpy scipy soundfile` | Optional music bed |
+| Python 3.10–3.12 with `chatterbox-tts` | Optional voice cloning |
+| Notion or Adobe connector | Optional Notion source or Adobe audio cleanup |
+
+A model with vision helps: it can check the scene snapshots before rendering.
+
+## Configuration
+
+Everything personal goes in `content-kit/`, in your project or in `~/.config/content-kit`:
+
+```text
+content-kit/
+  config.json   # language, brand colors and fonts, idea source, providers
+  rules.md      # your voice, tone, calls to action, words to avoid
+  samples/      # texts that sound like you
+  logo.png
+  voice-ref.wav # only for voice cloning
+```
+
+Details: [providers](references/providers.md), [idea sources](references/sources.md), [scene templates](references/templates.md), [storyboard format](references/storyboard.md).
+
+## Limits
+
+- Scene templates are designed for dark backgrounds and developer topics (code, terminal, flows).
+- A recording is split into scenes by word count, so stay close to the script.
+
+## Status
+
+Tested: the scripts, with local TTS and with a recorded audio file, through rendering. Not yet tested: a full run driven by an agent, voice cloning, Adobe cleanup, and the Notion and Obsidian sources.
+
+## Third-party
+
+[HyperFrames](https://github.com/heygen-com/hyperframes) (Apache 2.0), [GSAP](https://gsap.com/standard-license) (its own license, loaded from jsDelivr), Fira Code (SIL OFL, included), [Chatterbox](https://github.com/resemble-ai/chatterbox) (MIT, optional).

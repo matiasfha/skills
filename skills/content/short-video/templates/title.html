@@ -1,0 +1,41 @@
+<template>
+  <style>
+    {{BASE_CSS}}
+    #root .l1 { font-family: var(--font-display); font-weight: 800; font-size: {{SIZE_A}}px; line-height: 1.02; letter-spacing: -0.02em; color: var(--ink); }
+    #root .l2 { font-family: var(--font-display); font-weight: 900; font-size: {{SIZE_B}}px; line-height: 0.98; letter-spacing: -0.035em; color: var(--accent); margin-top: 10px; }
+    #root .w { display: inline-block; margin: 0 0.12em; }
+    #root .pill { display: inline-block; margin-top: 44px; font-size: 40px; font-weight: 700; color: var(--ink); background: var(--panel); border: 3px solid var(--line); border-radius: 999px; padding: 14px 36px; }
+  </style>
+  <div id="root" data-composition-id="{{ID}}" data-width="1080" data-height="1920">
+    <div class="bg" id="{{ID}}-bg" data-layout-allow-overflow></div>
+    <div class="glow" id="{{ID}}-glow" data-layout-allow-overflow></div>
+    <div class="safe" id="{{ID}}-safe">
+      {{KICKER_HTML}}
+      <div class="l1" id="{{ID}}-l1">{{LINE_A}}</div>
+      <div class="l2" id="{{ID}}-l2">{{LINE_B}}</div>
+      {{PILL_HTML}}
+    </div>
+  </div>
+  <script>
+    (() => {
+      const D = {{DUR}};
+      const FIRST = {{FIRST}};
+      const tl = gsap.timeline({ paused: true });
+      const w1 = document.querySelectorAll("#{{ID}}-l1 .w"), w2 = document.querySelectorAll("#{{ID}}-l2 .w");
+      // On the first scene everything is on screen at frame 0 (thumbnail); words punch in place. Otherwise they pop in.
+      if (FIRST) {
+        tl.fromTo([...w1, ...w2], { scale: 1 }, { scale: 1.1, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1, stagger: 0.09 }, 0.1);
+      } else {
+        tl.fromTo(w1, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", stagger: 0.08 }, 0.05);
+        tl.fromTo(w2, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)", stagger: 0.1 }, 0.05 + w1.length * 0.08);
+      }
+      const pill = document.querySelector("#{{ID}}-pill");
+      if (pill) tl.fromTo(pill, { opacity: 0, y: 20, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, Math.min(1.0, D * 0.4));
+      tl.fromTo("#{{ID}}-l2", { scale: 1 }, { scale: 1.06, duration: D, ease: "sine.inOut" }, 0);
+      tl.fromTo("#{{ID}}-bg", { y: 0 }, { y: -72, duration: D, ease: "none" }, 0);
+      tl.fromTo("#{{ID}}-glow", { scale: 0.9 }, { scale: 1.1, duration: D, ease: "sine.inOut" }, 0);
+      tl.to("#{{ID}}-safe", { opacity: 0, duration: 0.15, ease: "power2.in" }, D - 0.16);
+      window.__timelines["{{ID}}"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,45 @@
+<template>
+  <style>
+    {{BASE_CSS}}
+    #root .steps { width: 100%; display: flex; flex-direction: column; align-items: stretch; }
+    #root .step { display: flex; align-items: center; gap: 26px; padding: 24px 32px; border-radius: 18px; background: var(--panel); border: 2px solid var(--line); font-size: {{SIZE}}px; font-weight: 700; justify-content: center; border-width: 4px; }
+    #root .num { color: var(--ink-dim); font-weight: 500; font-size: 0.8em; min-width: 1.6em; }
+    #root .step.on { border-color: var(--accent); }
+    #root .link { position: relative; width: 6px; height: {{GAP}}px; margin: 6px auto 14px; background: var(--accent); transform-origin: top center; border-radius: 3px; }
+    #root .link::after { content: ""; position: absolute; left: 50%; bottom: -14px; transform: translateX(-50%); border-left: 14px solid transparent; border-right: 14px solid transparent; border-top: 16px solid var(--accent); }
+    #root .step { transform-origin: center center; }
+    #root .loop { font-size: 42px; font-weight: 800; color: var(--ground); background: var(--accent); border-radius: 999px; padding: 14px 40px; margin-top: 34px; }
+  </style>
+  <div id="root" data-composition-id="{{ID}}" data-width="1080" data-height="1920">
+    <div class="bg" id="{{ID}}-bg" data-layout-allow-overflow></div>
+    <div class="safe" id="{{ID}}-safe">
+      {{KICKER_HTML}}
+      <div class="steps" id="{{ID}}-steps">{{STEPS_HTML}}</div>
+      {{LOOP_HTML}}
+    </div>
+  </div>
+  <script>
+    (() => {
+      const D = {{DUR}};
+      const tl = gsap.timeline({ paused: true });
+      const steps = document.querySelectorAll("#{{ID}}-steps .step");
+      const links = document.querySelectorAll("#{{ID}}-steps .link");
+      const per = Math.max(0.35, Math.min(0.9, (D - 1.2) / steps.length));
+      steps.forEach((s, i) => {
+        const at = 0.05 + i * per;
+        if (i > 0) tl.fromTo(links[i - 1], { scaleY: 0 }, { scaleY: 1, duration: per * 0.4, ease: "power2.out" }, at - per * 0.4);
+        tl.fromTo(s, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.25, ease: "power3.out" }, at);
+        tl.fromTo(s, { borderColor: "{{LINE}}" }, { borderColor: "{{ACCENT}}", duration: 0.2 }, at + 0.1);
+        tl.fromTo(s, { scale: 1 }, { scale: 1.05, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, at + 0.1);
+        tl.fromTo(s, { backgroundColor: "rgba(34,211,238,0.14)" }, { backgroundColor: "rgba(255,255,255,0)", duration: 0.6 }, at + 0.1);
+        if (i < steps.length - 1) tl.to(s, { borderColor: "{{LINE}}", duration: 0.2 }, at + per);
+      });
+      const loop = document.querySelector("#{{ID}}-loop");
+      if (loop) tl.fromTo(loop, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25 }, 0.05 + steps.length * per);
+      tl.fromTo("#{{ID}}-safe", { y: 20, scale: 1 }, { y: -20, scale: 1.04, duration: D, ease: "none" }, 0);
+      tl.fromTo("#{{ID}}-bg", { y: 0 }, { y: -72, duration: D, ease: "none" }, 0);
+      tl.to("#{{ID}}-safe", { opacity: 0, duration: 0.15, ease: "power2.in" }, D - 0.16);
+      window.__timelines["{{ID}}"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,6 @@
+{
+  "name": "matiasfha-skills",
+  "description": "Skills by Matías Hernández",
+  "owner": { "name": "Matías Hernández" },
+  "plugins": [{ "name": "matiasfha-skills", "source": "./", "description": "Skills by Matías Hernández" }]
+}

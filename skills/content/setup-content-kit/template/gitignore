@@ -1,0 +1,4 @@
+# voice samples are biometric data: keep them out of git
+*.wav
+*.m4a
+*.mp3

@@ -1,0 +1,61 @@
+<template>
+  <style>
+    {{BASE_CSS}}
+    #root .win { width: 100%; text-align: left; background: var(--code-bg); border: 2px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 0 0 2px rgba(165,243,252,0.28), 0 0 50px 6px rgba(34,211,238,0.22), 0 0 140px 30px rgba(56,189,248,0.12); }
+    #root .toks { display: flex; gap: 8px; align-items: center; padding: 18px 30px 0; }
+    #root .tok { height: 14px; border-radius: 7px; background: var(--line); }
+
+    #root .bar { height: 64px; background: var(--code-bar); display: flex; align-items: center; gap: 14px; padding: 0 26px; border-bottom: 2px solid var(--line); }
+    #root .dot { width: 18px; height: 18px; border-radius: 50%; background: var(--line); }
+    #root .fname { font-family: var(--font-mono); font-size: 28px; color: var(--ink-dim); margin-left: 12px; }
+    #root .code { position: relative; padding: 34px 34px 40px; font-family: var(--font-mono); font-size: {{SIZE}}px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.55; white-space: pre; color: var(--code-ink); }
+    #root .ln { position: relative; display: block; min-height: 1.55em; }
+    #root .ch { opacity: 0; }
+    #root .cm { color: var(--code-comment); font-style: italic; }
+    #root .ok { color: var(--good); }
+    #root .bad { color: var(--bad); }
+    #root .str { color: var(--code-string); }
+    #root .caret { display: inline-block; width: 0.55em; height: 1.1em; background: var(--accent); vertical-align: -0.15em; margin-left: 2px; }
+    #root .win { width: 100%; text-align: left; transform-origin: center top; }
+    #root .hl { position: absolute; left: 0; right: 0; height: calc({{SIZE}}px * 1.55); background: var(--accent-soft); border-left: 6px solid var(--accent); transform-origin: left center; }
+  </style>
+  <div id="root" data-composition-id="{{ID}}" data-width="1080" data-height="1920">
+    <div class="bg" id="{{ID}}-bg" data-layout-allow-overflow></div>
+    <div class="safe" id="{{ID}}-safe">
+      {{KICKER_HTML}}
+      <div class="win" id="{{ID}}-win">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="fname">{{FILENAME}}</span></div>
+        <div class="toks" id="{{ID}}-toks"><span class="tok" style="width:46px"></span><span class="tok" style="width:22px"></span><span class="tok" style="width:70px"></span><span class="tok" style="width:34px"></span><span class="tok" style="width:58px"></span><span class="tok" style="width:26px"></span><span class="tok" style="width:80px"></span><span class="tok" style="width:40px"></span><span class="tok" style="width:30px"></span><span class="tok" style="width:64px"></span><span class="tok" style="width:24px"></span><span class="tok" style="width:52px"></span><span class="tok" style="width:36px"></span><span class="tok" style="width:44px"></span></div>
+        <div class="code" id="{{ID}}-code">{{HL_HTML}}{{CODE_HTML}}</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const D = {{DUR}};
+      const TYPE_END = {{TYPE_END}};
+      const tl = gsap.timeline({ paused: true });
+      const chars = document.querySelectorAll("#{{ID}}-code .ch");
+      tl.fromTo("#{{ID}}-win", { opacity: 0, y: 60, scale: 0.94, rotateX: 14, transformPerspective: 1400 }, { opacity: 1, y: 0, scale: 1, rotateX: 0, duration: 0.45, ease: "power3.out" }, 0);
+      if (chars.length) tl.to(chars, { opacity: 1, duration: 0.01, stagger: (TYPE_END - 0.3) / chars.length }, 0.3);
+      // Glow: a soft cyan→sky halo that breathes while typing and peaks on the key line.
+      tl.fromTo("#{{ID}}-win", { boxShadow: "0 0 0 2px rgba(165,243,252,0.28), 0 0 50px 6px rgba(34,211,238,0.22), 0 0 140px 30px rgba(56,189,248,0.12)" }, { boxShadow: "0 0 0 2px rgba(165,243,252,0.55), 0 0 70px 14px rgba(34,211,238,0.42), 0 0 180px 50px rgba(56,189,248,0.22)", duration: 0.9, yoyo: true, repeat: Math.max(1, Math.floor(TYPE_END / 0.9)), ease: "sine.inOut" }, 0.3);
+      tl.to("#{{ID}}-win", { boxShadow: "0 0 0 2px rgba(165,243,252,0.55), 0 0 70px 14px rgba(34,211,238,0.42), 0 0 180px 50px rgba(56,189,248,0.22)", duration: 0.3, ease: "power2.out" }, Math.min(TYPE_END + 0.15, D - 0.5));
+      const toks = document.querySelectorAll("#{{ID}}-toks .tok");
+      tl.to(toks, { backgroundColor: "{{ACCENT}}", duration: 0.12, stagger: Math.max(0.03, (TYPE_END - 0.3) / toks.length) }, 0.3);
+      const bads = document.querySelectorAll("#{{ID}}-code .ln.bad");
+      if (bads.length) {
+        tl.fromTo(bads, { x: 0 }, { x: 12, duration: 0.05, repeat: 7, yoyo: true, ease: "none" }, Math.min(TYPE_END + 0.1, D - 0.8));
+        tl.fromTo(bads, { textShadow: "0 0 0 rgba(248,113,113,0)" }, { textShadow: "0 0 24px rgba(248,113,113,0.65)", duration: 0.3, yoyo: true, repeat: 1 }, Math.min(TYPE_END + 0.1, D - 0.8));
+      }
+      const oks = document.querySelectorAll("#{{ID}}-code .ln.ok");
+      if (oks.length) tl.fromTo(oks, { textShadow: "0 0 0 rgba(74,222,128,0)" }, { textShadow: "0 0 22px rgba(74,222,128,0.55)", duration: 0.4, yoyo: true, repeat: 1, stagger: 0.08 }, Math.min(TYPE_END + 0.2, D - 0.9));
+      const hls = document.querySelectorAll("#{{ID}}-code .hl");
+      hls.forEach((h, i) => tl.fromTo(h, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.3, ease: "power2.out" }, Math.min(TYPE_END + 0.15 + i * 0.5, D - 0.5)));
+      tl.fromTo("#{{ID}}-safe", { scale: 1 }, { scale: 1.05, duration: D, ease: "none" }, 0);
+      tl.fromTo("#{{ID}}-bg", { y: 0 }, { y: -72, duration: D, ease: "none" }, 0);
+      tl.to("#{{ID}}-safe", { opacity: 0, duration: 0.15, ease: "power2.in" }, D - 0.16);
+      window.__timelines["{{ID}}"] = tl;
+    })();
+  </script>
+</template>
