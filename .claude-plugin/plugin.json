@@ -1,6 +1,6 @@
 {
-  "name": "matiasfha-skills",
-  "description": "Content creation skills by Matías Hernández: articles and faceless short videos with your own brand and voice.",
+  "name": "content-machine",
+  "description": "A content machine by Matías Hernández: research, articles, shorts and carousels with your own brand and voice.",
   "author": {
     "name": "Matías Hernández",
     "url": "https://matiashernandez.dev"
@@ -10,6 +10,8 @@
   "skills": [
     "./skills/content/setup-content-kit",
     "./skills/content/short-video",
-    "./skills/content/article"
+    "./skills/content/article",
+    "./skills/content/research",
+    "./skills/content/carousel"
   ]
 }

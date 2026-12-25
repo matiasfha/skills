@@ -1,0 +1,9 @@
+{
+  "slides": [
+    { "type": "cover", "title": "Your AI does not think.", "accent": "It predicts.", "text": "What that changes in how you write prompts." },
+    { "type": "text", "title": "You asked. It guessed.", "text": "A vague request leaves the model to fill the gaps with whatever is most likely." },
+    { "type": "code", "title": "Give it context", "lines": ["// vague", "fix the bug", "", "// with context", "parseDate() fails on ISO dates.", "Expected: 2026-12-21"] },
+    { "type": "list", "title": "Save this", "items": ["Say what fails", "Show the input", "State what you expected"] },
+    { "type": "cta", "title": "Want the full explanation?", "text": "The article has the examples.", "button": "Link in bio" }
+  ]
+}

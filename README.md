@@ -22,7 +22,7 @@ They follow the open [Agent Skills](https://agentskills.io) format. You bring th
 
    ```bash
    claude plugin marketplace add matiasfha/skills
-   claude plugin install matiasfha-skills@matiasfha-skills
+   claude plugin install content-machine@matiasfha-skills
    ```
 
 2. Ask your agent to run `setup-content-kit`.
@@ -30,15 +30,19 @@ They follow the open [Agent Skills](https://agentskills.io) format. You bring th
 
 ## Skills
 
-### Content creation
+### Content machine
+
+Research, write, repurpose.
 
 | Skill | What it does |
 | --- | --- |
 | [setup-content-kit](skills/content/setup-content-kit/README.md) | Creates your `content-kit/`: brand, writing rules, language, idea source, providers |
+| [research](skills/content/research/README.md) | Finds and ranks ideas with sources |
 | [article](skills/content/article/README.md) | Turns an idea or notes into a reviewed blog post, with an optional thread |
+| [carousel](skills/content/carousel/README.md) | Turns a piece into branded slides and a caption |
 | [short-video](skills/content/short-video/README.md) | Turns an idea, post or note into a vertical short: script, your approval, voice, animated scenes, captions |
 
-More creation skills will be added here.
+Publishing and results skills are planned.
 
 ## Requirements
 
