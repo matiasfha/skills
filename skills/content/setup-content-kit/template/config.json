@@ -25,5 +25,18 @@
   "pronounce": {},
   "ideas": {
     "source": "chat"
+  },
+  "calendar": {
+    "provider": "none"
+  },
+  "article": {
+    "path": "articles",
+    "frontmatter": [
+      "title",
+      "description",
+      "date",
+      "tags"
+    ],
+    "thread": false
   }
 }

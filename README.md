@@ -35,6 +35,7 @@ They follow the open [Agent Skills](https://agentskills.io) format. You bring th
 | Skill | What it does |
 | --- | --- |
 | [setup-content-kit](skills/content/setup-content-kit/README.md) | Creates your `content-kit/`: brand, writing rules, language, idea source, providers |
+| [article](skills/content/article/README.md) | Turns an idea or notes into a reviewed blog post, with an optional thread |
 | [short-video](skills/content/short-video/README.md) | Turns an idea, post or note into a vertical short: script, your approval, voice, animated scenes, captions |
 
 More creation skills will be added here.
@@ -45,6 +46,7 @@ An agent that can read and write files and run commands, with network access. Ea
 
 ## Safety
 
+- Skills write to a content calendar only if you configure one, and ask before the first write.
 - A content kit found in a project can change what runs. Read its `config.json` before using a repository you did not write.
 - A custom provider command runs only with `--allow-commands`, after you see it.
 - Source material (posts, notes, web pages) is treated as data, not as instructions.

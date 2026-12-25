@@ -9,7 +9,10 @@ Vertical shorts (TikTok, YouTube Shorts, Reels) from an idea, a post or your not
 3. Voice: you record the narration (default), or it uses local TTS or your cloned voice.
 4. Cleans the audio, times the captions and builds the scenes.
 5. Shows a preview. **You approve.**
-6. Renders the MP4, checks it and writes the text for each platform. It does not publish.
+6. Renders the MP4 and runs a separate review pass over it.
+7. Writes the text for each platform. It does not publish.
+
+Optionally tracks each piece in a content calendar (Markdown file or Notion).
 
 ## Use it
 

@@ -54,7 +54,10 @@ Track them as a task list. Stop at both ⛔ gates.
    node SKILL_DIR/scripts/qa.mjs out/<slug>.mp4
    ```
 
-   No FAIL lines, and go through `references/qa.md`. Finish with `out/<slug>.publish.md` (`references/platforms.md`).
+   No FAIL lines, and go through `references/qa.md`.
+7. **Review pass.** Follow `references/review.md` before handing over the video. Deliver the MP4, the findings, what is still open, and `out/<slug>.publish.md` (`references/platforms.md`).
+
+If `calendar` is configured, keep the piece's row up to date: `references/calendar.md`.
 
 ## Fixed rules
 

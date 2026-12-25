@@ -13,6 +13,8 @@ Creates the `content-kit/` folder that the content skills read. Run once per cre
 3. Ask, a few questions at a time, accepting "skip" (defaults stay):
    - Language of the videos.
    - Where ideas usually come from: chat, a folder, an Obsidian vault or a Notion database or page. Each request can override it.
+   - Optional content calendar: none, a Markdown file or a Notion database.
+   - For articles: output folder, frontmatter fields, length, and whether to write a thread.
    - Two or three texts that sound like them, saved in `content-kit/samples/`.
    - Name and handle shown on screen.
    - Logo file (square PNG), accent color, background color, fonts.
@@ -22,6 +24,6 @@ Creates the `content-kit/` folder that the content skills read. Run once per cre
 5. Write `config.json` and `rules.md`. Only put a `command` provider in `config.json` if the person dictates the command. Never store API keys or passwords in the folder.
 6. Verify: `python3 -m json.tool content-kit/config.json`, and that every file named in it exists. Show a summary.
 
-`config.json` fields: `language` (ISO code), `ideas` (`source`: `chat`/`folder`/`obsidian`/`notion`, plus `path`, `tag`, `database`, `page`, `filter`), `brand` (`name`, `handle`, `logo`, `badge`, `accent`, `ground`, `panel`, `line`, `ink`, `inkDim`, `sky`, `accentSoft`, `wash`, `codeBg`, `fontDisplay`, `fontBody`, `fontFiles[{family, weight, file}]`), `voice` (`provider`, `ref`, `voice`, `speed`, `command`), `cleanup` (`provider`, `command`), `transcription` (`provider`, `model`, `command`), `pronounce`. `accent`, `sky` and `ground` must be `#rrggbb`. When changing `accent`, set `accentSoft` and `wash` to the same color at 0.14 and 0.07 alpha.
+`config.json` fields: `calendar` (`provider`: `none`/`file`/`notion`, `path`, `database`), `article` (`path`, `frontmatter`, `words`, `thread`), `language` (ISO code), `ideas` (`source`: `chat`/`folder`/`obsidian`/`notion`, plus `path`, `tag`, `database`, `page`, `filter`), `brand` (`name`, `handle`, `logo`, `badge`, `accent`, `ground`, `panel`, `line`, `ink`, `inkDim`, `sky`, `accentSoft`, `wash`, `codeBg`, `fontDisplay`, `fontBody`, `fontFiles[{family, weight, file}]`), `voice` (`provider`, `ref`, `voice`, `speed`, `command`), `cleanup` (`provider`, `command`), `transcription` (`provider`, `model`, `command`), `pronounce`. `accent`, `sky` and `ground` must be `#rrggbb`. When changing `accent`, set `accentSoft` and `wash` to the same color at 0.14 and 0.07 alpha.
 
 The templates are designed for dark backgrounds with light text.
