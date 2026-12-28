@@ -4,6 +4,8 @@ A growing set of agent skills for content creation: the workflows I use in my ow
 
 They follow the open [Agent Skills](https://agentskills.io) format. You bring the agent and the model.
 
+In Spanish, and to hear when new skills land: [matiashernandez.dev/skills](https://matiashernandez.dev/skills?utm_source=github&utm_medium=readme).
+
 ## Why
 
 - **Your style, not mine.** Brand, writing rules, language and providers live in a `content-kit/` folder you own. The skills contain no personal settings.
