@@ -21,7 +21,7 @@ Creates the `content-kit/` folder that the content skills read. Run once per cre
    - Logo file (square PNG), accent color, background color, fonts.
    - Tone, audience, calls to action, words to avoid.
    - Voice: own recording, local TTS or cloned voice. Audio cleanup: ffmpeg, Adobe or none. Explain that Adobe uploads the audio.
-4. Ask the person to drop the logo, font files and voice sample into the folder, or copy the paths they give you. If they point to a website or design file, propose values from it and let them confirm.
+4. Ask the person to drop the logo, font files and voice sample into the folder, or copy the paths they give you. The logo and the voice sample are optional: delete `brand.logo` if there is no logo, and `voice.ref` if the voice is not cloned. If they point to a website or design file, propose values from it and let them confirm.
 5. Write `config.json` and `rules.md`. Only put a `command` provider in `config.json` if the person dictates the command. Never store API keys or passwords in the folder.
 6. Verify: `python3 -m json.tool content-kit/config.json`, and that every file named in it exists. Show a summary.
 

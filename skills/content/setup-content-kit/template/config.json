@@ -13,7 +13,8 @@
   },
   "voice": {
     "provider": "recorded",
-    "ref": "voice-ref.wav"
+    "ref": "voice-ref.wav",
+    "engine": "qwen"
   },
   "cleanup": {
     "provider": "ffmpeg"
