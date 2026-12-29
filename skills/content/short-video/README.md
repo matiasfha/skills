@@ -59,7 +59,7 @@ Details: [providers](references/providers.md), [idea sources](references/sources
 
 ## Status
 
-Tested: the scripts, with local TTS and with a recorded audio file, through rendering. Not yet tested: a full run driven by an agent, voice cloning, Adobe cleanup, and the Notion and Obsidian sources.
+Tested: the scripts, with local TTS and with a recorded audio file, through rendering; voice cloning with Qwen3-TTS and Chatterbox on a single scene. Not yet tested: a full run driven by an agent, a whole video with a cloned voice, Adobe cleanup, and the Notion and Obsidian sources.
 
 ## Third-party
 

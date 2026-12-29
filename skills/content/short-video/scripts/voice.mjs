@@ -52,7 +52,8 @@ const LEAD = sb.voice?.lead ?? 0.15; // silence before the first word (frame 0 s
 const GAP = sb.voice?.gap ?? 0.28; // breath between scenes
 
 function loudnorm(src, dst) {
-  ff(["-i", src, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "1", dst]);
+  // voice.wav is mono and the render plays it on both channels, which adds 3 LU: dual_mono measures it that way
+  ff(["-i", src, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:dual_mono=true", "-ar", "48000", "-ac", "1", dst]);
 }
 
 function transcribe(audioFile) {

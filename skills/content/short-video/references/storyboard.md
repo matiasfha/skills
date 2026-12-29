@@ -8,7 +8,7 @@
   "voice": { "seed": 7, "keep": [], "lead": 0.15, "gap": 0.28 },
   "pronounce": { "kubectl": "cube control" },
   "captions": { "enabled": true, "maxWords": 4 },
-  "music": { "file": "assets/music.wav", "volume": 0.25 },
+  "music": { "file": "assets/music.wav", "volume": 0.18 },
   "scenes": [
     { "id": "s1", "template": "hook", "say": "Narrated sentence.", "props": { "text": "Screen text", "accent": ["text"] } }
   ]

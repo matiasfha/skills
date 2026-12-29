@@ -11,6 +11,7 @@ import { kitFile } from "./kit.mjs";
 const STROKE = { circle: "circle", underline: "line", strike: "line", arrow: "arrow", scratch: "scratch" };
 const TILDE = { "Á": "A", "É": "E", "Í": "I", "Ó": "O", "Ú": "U" };
 const MAX = 4;
+const HOLD = 0.8; // seconds an accent stays fully drawn before its scene ends
 
 export function buildAccents({ sb, timing, proj, kit, color }) {
   const list = sb.scenes.filter((s) => s.accent || s.accents);
@@ -57,7 +58,7 @@ export function buildAccents({ sb, timing, proj, kit, color }) {
     } else at = t.start + (a.at ?? 0.2);
     const end = t.start + t.dur - 0.16;
     const dur = a.type === "word" ? Math.min(0.12 * a.text.length, 0.8) : 0.5;
-    if (at + dur > end) at = Math.max(t.start, end - dur);
+    if (at + dur + HOLD > end) at = Math.max(t.start, end - dur - HOLD); // a late word starts the accent earlier
     const id = `acc${n}`;
 
     if (a.type === "word") {

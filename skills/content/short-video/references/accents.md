@@ -19,7 +19,7 @@ Draw with a dark marker on white paper, photograph it, and crop each shape onto 
 ```
 
 - `type`: `circle`, `underline`, `strike`, `arrow`, `scratch` or `word`.
-- `at`: a word of that scene's narration, or seconds from the start of the scene.
+- `at`: a word of that scene's narration, or seconds from the start of the scene. If it falls near the end of the scene, the accent starts earlier so it stays visible.
 - `x`, `y`, `w`, `h`: pixels on the 1080×1920 frame. For `word`, `x` is the centre, `y` the top and `h` the letter height.
 
 ## Rules
