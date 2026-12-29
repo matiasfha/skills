@@ -19,6 +19,9 @@ const raw = fs.readFileSync(file, "utf8");
 const { posts } = JSON.parse(raw);
 if (!Array.isArray(posts) || !posts.length) throw new Error("plan.json needs a non-empty posts array");
 
+// Bracketed gaps the content skills leave for the creator, like [ARTICLE LINK] or [YOUR STORY: …].
+const PLACEHOLDER = /\[[^\]]*\b(TODO|TBD|LINK|ENLACE|YOUR STORY|TU HISTORIA)\b[^\]]*\]|\bTBD\b/i;
+
 const hash = crypto.createHash("sha256").update(raw);
 const problems = [];
 const items = posts.map((p, i) => {
@@ -28,7 +31,7 @@ const items = posts.map((p, i) => {
   const length = [...text].length;
   if (!text.trim()) problems.push(`${at}: empty text`);
   if (length > LIMITS[p.platform]) problems.push(`${at}: ${length} characters, limit ${LIMITS[p.platform]}`);
-  if (/\[(TODO|LINK|TBD)[^\]]*\]|\bTBD\b/i.test(text)) problems.push(`${at}: unresolved placeholder`);
+  if (PLACEHOLDER.test(text) || PLACEHOLDER.test(p.title ?? "")) problems.push(`${at}: unresolved placeholder`);
   if (p.platform === "youtube" && !(p.title?.trim() && [...p.title].length <= 100)) problems.push(`${at}: needs a title of up to 100 characters`);
   if (!/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d)?(Z|[+-]\d\d:\d\d)$/.test(p.at ?? "") || Number.isNaN(Date.parse(p.at)))
     problems.push(`${at}: "at" must be ISO 8601 with an offset`);
