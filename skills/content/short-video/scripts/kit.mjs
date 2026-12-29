@@ -16,7 +16,7 @@ export const DEFAULTS = {
     codeBg: "#10131a", codeBar: "#1c212c", codeInk: "#d6deeb", codeComment: "#8a94a6", codeString: "#ecc48d",
     fontDisplay: "Inter", fontBody: "Inter", fontMono: "Fira Code", fontFiles: [],
   },
-  voice: { provider: "recorded", ref: "voice-ref.wav", command: [] },
+  voice: { provider: "recorded", ref: "voice-ref.wav", engine: "qwen", command: [] },
   cleanup: { provider: "ffmpeg", command: [] },
   transcription: { provider: "whisper", model: "small", command: [] },
   pronounce: {},
@@ -37,7 +37,7 @@ export function loadKit(proj, sb = {}) {
   const dir = findKit(proj);
   const cfg = dir ? JSON.parse(fs.readFileSync(path.join(dir, "config.json"), "utf8")) : {};
   if (!dir) console.warn("⚠ No content-kit/config.json found: using the neutral defaults. Run the setup-content-kit skill.");
-  const { provider: _p, command: _c, ref: _r, ...sbVoice } = sb.voice || {};
+  const { provider: _p, command: _c, ref: _r, model: _m, ...sbVoice } = sb.voice || {};
   return {
     dir,
     language: cfg.language || DEFAULTS.language,

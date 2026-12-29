@@ -3,7 +3,7 @@
 //
 //   node voice.mjs <project> recorded <file>   your own recording: cleaned, transcribed, split into scenes
 //   node voice.mjs <project> tts               local Kokoro TTS (through HyperFrames)
-//   node voice.mjs <project> clone             your cloned voice with local Chatterbox
+//   node voice.mjs <project> clone             your cloned voice, local: Qwen3-TTS or Chatterbox (voice.engine)
 //   node voice.mjs <project> command           your own TTS program (voice.command: {in} text file, {out} wav)
 //
 // --allow-commands is required before any command from the config runs.
@@ -93,24 +93,33 @@ const spoken = (text) =>
   );
 
 function synthClone(scenes) {
+  const engine = V.engine;
+  if (!["qwen", "chatterbox"].includes(engine)) {
+    console.error(`Unknown voice.engine "${engine}" (qwen or chatterbox).`);
+    process.exit(1);
+  }
   const ref = kitFile(kit, V.ref);
   if (!ref) {
-    console.error(`No reference audio "${V.ref}" in content-kit/. Record 15–30 s of clean speech (see references/voz-clonada.md).`);
+    console.error(`No reference audio "${V.ref}" in content-kit/. See references/providers.md, "Voice cloning".`);
     process.exit(1);
   }
   const jobs = path.join(voDir, "_jobs.json");
   fs.writeFileSync(jobs, JSON.stringify(scenes.map((s) => ({ id: s.id, text: spoken(s.say) }))));
-  const py = process.env.CHATTERBOX_PYTHON || "python3";
-  const v = V;
-  execFileSync(
-    py,
-    [
-      path.join(HERE, "clone_tts.py"),
-      "--ref", ref, "--jobs", jobs, "--out-dir", voDir, "--lang", kit.language,
-      "--exaggeration", String(v.exaggeration ?? 0.5), "--cfg", String(v.cfg ?? 0.5), "--seed", String(v.seed ?? 7),
-    ],
-    { stdio: "inherit" },
-  );
+  const common = ["--ref", ref, "--jobs", jobs, "--out-dir", voDir, "--lang", kit.language, "--seed", String(V.seed ?? 7)];
+  let py, args;
+  if (engine === "qwen") {
+    const refText = kitFile(kit, V.ref.replace(/\.[^./\\]+$/, ".txt"));
+    if (!refText) {
+      console.error(`Qwen3-TTS needs the exact transcript of "${V.ref}" in a .txt file with the same name.`);
+      process.exit(1);
+    }
+    py = process.env.QWEN_PYTHON || "python3";
+    args = [path.join(HERE, "clone_qwen.py"), ...common, "--ref-text", refText, ...(V.model ? ["--model", V.model] : [])];
+  } else {
+    py = process.env.CHATTERBOX_PYTHON || "python3";
+    args = [path.join(HERE, "clone_tts.py"), ...common, "--exaggeration", String(V.exaggeration ?? 0.5), "--cfg", String(V.cfg ?? 0.5)];
+  }
+  execFileSync(py, args, { stdio: "inherit" });
 }
 
 if (mode !== "recorded") {
@@ -166,6 +175,7 @@ if (mode !== "recorded") {
   }
 } else {
   if (!file) throw new Error("recorded mode needs a file");
+  for (const s of sb.scenes) if (!s.say) throw new Error(`Scene ${s.id} has no "say" text`);
   let src = path.resolve(file);
   const C = kit.cleanup;
   if (C.provider === "command") {
@@ -177,6 +187,11 @@ if (mode !== "recorded") {
     ff(["-i", src, "-af", "highpass=f=80,afftdn=nf=-25", out]);
     src = out;
   } // "adobe": the agent cleans the file first (see SKILL.md); "none": use it as is
+  if (V.cut !== false) {
+    const out = path.join(voDir, "_cut.wav");
+    execFileSync("python3", [path.join(HERE, "cut.py"), src, out], { stdio: "inherit" });
+    src = out;
+  }
   loudnorm(src, path.join(assets, "voice.wav"));
   const total = dur(path.join(assets, "voice.wav"));
   let w = transcribe(path.join(assets, "voice.wav"));
@@ -186,7 +201,7 @@ if (mode !== "recorded") {
       console.error('Recorded mode needs word timings. Run `npx hyperframes transcribe` once to get the model, or set transcription.provider to "even".');
       process.exit(1);
     }
-    const all = sb.scenes.flatMap((s) => wordsOf(s.say || ""));
+    const all = sb.scenes.flatMap((s) => wordsOf(s.say));
     const weight = all.reduce((a, x) => a + x.length + 2, 0);
     let t = 0;
     w = all.map((x) => {
@@ -195,16 +210,16 @@ if (mode !== "recorded") {
       return { text: x, start: +start.toFixed(3), end: +t.toFixed(3) };
     });
   }
-  timing.words = w;
-  // Split by the word count of each scene's "say". If the take drifts from the script,
-  // set "words": N on a scene to override its count.
-  let i = 0;
-  sb.scenes.forEach((s, k) => {
-    const n = s.words ?? wordsOf(s.say || "").length;
-    const first = w[Math.min(i, w.length - 1)];
-    timing.scenes.push({ id: s.id, start: k === 0 ? 0 : Math.max(0, first.start - 0.12), dur: 0 });
-    i += n;
-  });
+  // Captions keep the script's spelling with the take's timing; scenes start where their first word is heard.
+  const heard = path.join(voDir, "_heard.json");
+  fs.writeFileSync(heard, JSON.stringify(w));
+  const al = JSON.parse(
+    execFileSync("python3", [path.join(HERE, "align.py"), path.join(proj, "storyboard.json"), heard], { encoding: "utf8" }),
+  );
+  console.log(`alignment: ${Math.round(al.matched * 100)}% of script words found in the take`);
+  if (al.matched < 0.85) console.warn('⚠ The take drifts from the script: listen to it and fix the "say" lines.');
+  timing.words = al.words;
+  timing.scenes = al.scenes;
   timing.scenes.forEach((s, k) => (s.dur = (timing.scenes[k + 1]?.start ?? total) - s.start));
 }
 

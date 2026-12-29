@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadKit, kitFile } from "./kit.mjs";
+import { buildAccents } from "./accents.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TPL = path.join(HERE, "..", "templates");
@@ -339,6 +340,11 @@ if (capOn) {
     `      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="${total.toFixed(3)}" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>`,
   );
 }
+
+// ---------- hand-drawn accents (optional) ----------
+rgb(BRAND.accent); // the color goes into CSS: fail early if it is not #rrggbb
+const accents = buildAccents({ sb, timing, proj, kit, color: BRAND.accent });
+if (accents) hosts.push(accents(total));
 
 // ---------- audio ----------
 const audio = [

@@ -2,7 +2,7 @@
 name: short-video
 description: Use when turning a blog post, URL, file, Notion page, Obsidian note or idea into a vertical short (TikTok, YouTube Shorts, Instagram Reels) with animated scenes, narration and word-by-word captions, or when revising one already made.
 license: MIT
-compatibility: Node 22+, FFmpeg, the HyperFrames skill (/hyperframes) and network access on first run. Python 3 with numpy, scipy and soundfile for the music bed. Voice cloning is optional and needs Python plus Chatterbox.
+compatibility: Node 22+, FFmpeg, the HyperFrames skill (/hyperframes) and network access on first run. Python 3 with numpy, scipy and soundfile for the music bed. Voice cloning is optional and needs Python plus Qwen3-TTS or Chatterbox.
 ---
 
 # short-video
@@ -34,7 +34,8 @@ Track them as a task list. Stop at both ⛔ gates.
    node SKILL_DIR/scripts/voice.mjs <slug> <mode>   # mode = voice.provider: recorded <file> | tts | clone | command
    ```
 
-   - `recorded`: hand over the narration one sentence per line, then wait for the file.
+   - `recorded` (default): hand over the narration one sentence per line, then wait for the file. Use `clone` only when the creator asks for it or `voice.provider` says so.
+   - `voice.mjs` shortens the pauses of a recording and aligns the captions to the script. If it warns that the take drifts, listen and fix the `say` lines.
    - `cleanup.provider: "adobe"`: first run the file through the Adobe connector's `media_enhance_speech` tool, check the result has the same duration, and pass that file to `voice.mjs`. If the connector is missing, say so and ask before switching to ffmpeg.
    - `command` providers run a program from the config. Show the exact command, get a yes, then add `--allow-commands`.
    - Ask the creator to listen before building scenes.
@@ -47,6 +48,8 @@ Track them as a task list. Stop at both ⛔ gates.
    ```
 
    Look at the snapshots before continuing: clipped text, empty scenes, unsafe margins. Fix `props` and rebuild.
+
+   If `content-kit/hand/` exists, add 2 to 4 hand-drawn accents (`references/accents.md`), placed from those snapshots, then rebuild and look again.
 6. **Review and render ⛔.** `npx hyperframes preview --background`, then after approval:
 
    ```bash
